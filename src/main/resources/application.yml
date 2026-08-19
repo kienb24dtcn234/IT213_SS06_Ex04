@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: banking-agent-slot-filling
+  ai:
+    openai:
+      # ==== OpenRouter (mặc định) ====
+      base-url: https://openrouter.ai/api
+      api-key: ${OPENROUTER_API_KEY}
+      chat:
+        options:
+          model: google/gemini-2.0-flash-001
+          temperature: 0.2
+
+      # ==== Hoặc Gemini API trực tiếp ====
+      # base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      # api-key: ${GEMINI_API_KEY}
+      # chat:
+      #   options:
+      #     model: gemini-2.0-flash
+      #     temperature: 0.2
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.rikkei.bankingagent: INFO
+    org.springframework.ai: INFO
